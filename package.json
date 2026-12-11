@@ -1,0 +1,21 @@
+{
+  "name": "codeblue",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Simulador educativo ACLS en el navegador (MVP)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
