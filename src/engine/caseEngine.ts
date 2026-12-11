@@ -2,6 +2,8 @@
  * Motor de caso: etapas, narrativa, timer, hoja de evolución y puntuación.
  */
 
+import { DRUG_BY_ID, ROUTE_LABELS } from '../data/drugs';
+import { MANEUVER_BY_ID } from '../data/maneuvers';
 import { resolveDose } from './dosing';
 import {
   actionKey,
@@ -129,9 +131,11 @@ export class CaseEngine {
       stageId: this.currentStage.id,
     };
 
+    const drugName = DRUG_BY_ID[drugId]?.name ?? drugId;
+    const routeLabel = ROUTE_LABELS[route] ?? route.toUpperCase();
     this.log(
       'action',
-      `Fármaco: ${drugId} — ${resolved.label} → ${resolved.effectiveAmount} ${resolved.displayUnit} por vía ${route.toUpperCase()}` +
+      `Fármaco: ${drugName} — ${resolved.label} → ${resolved.effectiveAmount} ${resolved.displayUnit} por vía ${routeLabel}` +
         (resolved.weightBased ? ` (peso ${resolved.weightKg} kg)` : ''),
     );
 
@@ -154,8 +158,9 @@ export class CaseEngine {
       stageId: this.currentStage.id,
     };
 
+    const maneName = MANEUVER_BY_ID[maneuverId]?.name ?? maneuverId;
     const energyTxt = energyJ != null ? ` (${energyJ} J)` : '';
-    this.log('action', `Maniobra: ${maneuverId}${energyTxt}`);
+    this.log('action', `Maniobra: ${maneName}${energyTxt}`);
     this.applyScoredAction(action);
 
     // Efectos clínicos simplificados

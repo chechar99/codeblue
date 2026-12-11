@@ -131,7 +131,9 @@ describe('dosis por peso en caso FV obeso', () => {
     engine.applyDrug('epinephrine', 'epi_1mg_arrest', 'io');
     engine.applyDrug('lidocaine', 'lido_1mgkg', 'io');
     const snap = engine.snapshot();
-    const lidoLog = snap.evolution.find((e) => e.text.includes('lidocaine'));
+    const lidoLog = snap.evolution.find(
+      (e) => e.kind === 'action' && e.text.toLowerCase().includes('lidocaína'),
+    );
     expect(lidoLog?.text).toContain('100');
     expect(lidoLog?.text).toContain('130 kg');
   });
